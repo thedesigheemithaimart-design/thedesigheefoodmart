@@ -171,7 +171,6 @@ function renderMenu() {
     const unitType = resolveUnitType(it);
     const unitLabel = c.unitLabels[unitType];
     const priceFormatted = formatPriceDe(it.price_per_250g);
-    //const img = it.image_url || c.placeholderImg;
     const img = (it.image_url && String(it.image_url).trim()) || c.placeholderImg;
     const tagsHtml = (it.tags || []).map(t => `<span class="tag">${t}</span>`).join("");
 
@@ -211,6 +210,17 @@ function updateInquiryLinks() {
   const minG = Number(document.getElementById("inq-min-g").value) || 250;
   const notes = document.getElementById("inq-notes").value.trim();
   const warnEl = document.getElementById("wedding-warning");
+  const instaHandle = String(typeof INSTA_ID !== "undefined" ? INSTA_ID : "")
+  .trim()
+  .replace(/^@/, "");
+
+const igEl = document.getElementById("ig-link") || document.getElementById("wa-link");
+if (igEl) {
+    igEl.href = instaHandle
+      ? `https://ig.me/m/${encodeURIComponent(instaHandle)}`
+      : "#inquiry";
+    igEl.textContent = lang === "de" ? "Auf Instagram anfragen" : "DM on Instagram";
+  }
 
   const warnings = [];
   if (minG < 250) warnings.push(COPY[lang].minWarn);
@@ -229,11 +239,6 @@ function updateInquiryLinks() {
     `Min weight item: ${Math.max(250, minG)}g`,
     notes ? `Items: ${notes}` : null
   ].filter(Boolean).join("\n");
-
-  const waClean = WHATSAPP_NUMBER.replace(/\D/g, "");
-  document.getElementById("wa-link").href = waClean
-    ? `https://wa.me/${waClean}?text=${encodeURIComponent(message)}`
-    : "#inquiry";
 
   const subject = encodeURIComponent(`Catering Inquiry — ${name || "Munich Customer"}`);
   document.getElementById("mail-link").href =
