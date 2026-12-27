@@ -13,7 +13,8 @@ const COPY = {
     heroTitle: "Indian Sweets, Savouries & Catering in Munich",
     heroSub: "Freshly prepared mithai, snacks, and event dishes. Inquiry-based ordering—no cart or checkout.",
     ruleMin: "Min. 250g (weight items)",
-    ruleWedding: "Weddings: 72h+ advance notice",
+    ruleSmallOrder: "Small order: 72h+ advance notice",
+    ruleWedding: "Weddings/Parties: good advance notice",
     ruleArea: "Munich & surroundings",
     inqTitle: "Send Catering Inquiry",
     addBtn: "Add to inquiry",
@@ -37,7 +38,8 @@ const COPY = {
     heroTitle: "Indische Süßigkeiten, Snacks & Catering in München",
     heroSub: "Frisch zubereitetes Mithai, herzhafte Snacks und Eventgerichte. Anfragebasiert – ohne Warenkorb.",
     ruleMin: "Mind. 250 g (Gewichtsware)",
-    ruleWedding: "Hochzeiten: mind. 72 Std. Vorlauf",
+    ruleSmallOrder: "Klein order: mind. 72 Std. Vorlauf",
+    ruleWedding: "Hochzeiten/Parties: guter Vorlauf",
     ruleArea: "München & Umgebung",
     inqTitle: "Catering-Anfrage senden",
     addBtn: "Zur Anfrage hinzufügen",
@@ -123,6 +125,7 @@ function renderStaticCopy() {
   document.getElementById("hero-title").textContent = c.heroTitle;
   document.getElementById("hero-sub").textContent = c.heroSub;
   document.getElementById("rule-min").textContent = c.ruleMin;
+  document.getElementById("rule-wedding").textContent = c.ruleSmallOrder;
   document.getElementById("rule-wedding").textContent = c.ruleWedding;
   document.getElementById("rule-area").textContent = c.ruleArea;
   document.getElementById("inq-title").textContent = c.inqTitle;
