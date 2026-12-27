@@ -1,10 +1,10 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 // EDIT THESE BEFORE DEPLOYING
-const SUPABASE_URL = "https://uaqamsgaqoqmomxivqcc.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_AgvGOHcFmzp4FTerfm-dRw_nV8hyAgH";
-const INSTA_ID = "thedesigheemithaimart"; 
-const CONTACT_EMAIL = "thedesigheemithaimart@gmail.com";
+const SUPABASE_URL = "https://YOUR-PROJECT-REF.supabase.co";
+const SUPABASE_ANON_KEY = "YOUR-PUBLIC-ANON-KEY";
+const WHATSAPP_NUMBER = "xxxx"; // Replace with country code + number, e.g. 491701234567
+const CONTACT_EMAIL = "sweetwala@gmail.com";
 
 const TAG_OPTIONS = ["Vegetarian", "Jain", "Gluten-Free", "Contains Nuts"];
 const CATEGORIES = ["all", "sweets", "savouries", "dishes"];
@@ -13,14 +13,23 @@ const COPY = {
   en: {
     heroTitle: "Indian Sweets, Savouries & Catering in Munich",
     heroSub: "Freshly prepared mithai, snacks, and event dishes. Inquiry-based ordering—no cart or checkout.",
-    ruleMin: "Min. 250g per item",
+    ruleMin: "Min. 250g (weight items)",
     ruleWedding: "Weddings: 72h+ advance notice",
     ruleArea: "Munich & surroundings",
     inqTitle: "Send Catering Inquiry",
-    addBtn: "Add (min. 250g)",
-    per250: "/ 250g",
+    addBtn: "Add to inquiry",
+    unitLabels: {
+      per_250g: "/ 250g",
+      per_piece: "/ piece",
+      per_portion: "/ portion"
+    },
+    defaultQtyText: {
+      per_250g: (minG) => `${minG}g`,
+      per_piece: () => "1 pc",
+      per_portion: () => "1 portion"
+    },
     weddingWarn: "Wedding orders require at least 72 hours advance notice. Please select a later date or confirm availability directly.",
-    minWarn: "Minimum order quantity per item is 250g.",
+    minWarn: "Minimum order quantity for weight-based items is 250g.",
     catLabels: { all: "All", sweets: "Sweets", savouries: "Savouries", dishes: "Dishes" },
     allTags: "All Tags",
     placeholderImg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='220'%3E%3Crect width='100%25' height='100%25' fill='%23efe5d8'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2366554b' font-family='sans-serif' font-size='16'%3EPhoto coming soon%3C/text%3E%3C/svg%3E"
@@ -28,14 +37,23 @@ const COPY = {
   de: {
     heroTitle: "Indische Süßigkeiten, Snacks & Catering in München",
     heroSub: "Frisch zubereitetes Mithai, herzhafte Snacks und Eventgerichte. Anfragebasiert – ohne Warenkorb.",
-    ruleMin: "Mind. 250 g pro Artikel",
+    ruleMin: "Mind. 250 g (Gewichtsware)",
     ruleWedding: "Hochzeiten: mind. 72 Std. Vorlauf",
     ruleArea: "München & Umgebung",
     inqTitle: "Catering-Anfrage senden",
-    addBtn: "Hinzufügen (mind. 250 g)",
-    per250: "/ 250 g",
+    addBtn: "Zur Anfrage hinzufügen",
+    unitLabels: {
+      per_250g: "/ 250 g",
+      per_piece: "/ Stück",
+      per_portion: "/ Portion"
+    },
+    defaultQtyText: {
+      per_250g: (minG) => `${minG} g`,
+      per_piece: () => "1 Stück",
+      per_portion: () => "1 Portion"
+    },
     weddingWarn: "Hochzeitsbestellungen benötigen mindestens 72 Stunden Vorlaufzeit. Bitte ein späteres Datum wählen oder direkt anfragen.",
-    minWarn: "Die Mindestbestellmenge pro Artikel beträgt 250 g.",
+    minWarn: "Die Mindestbestellmenge für Artikel nach Gewicht beträgt 250 g.",
     catLabels: { all: "Alle", sweets: "Süßwaren", savouries: "Snacks", dishes: "Gerichte" },
     allTags: "Alle Tags",
     placeholderImg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='220'%3E%3Crect width='100%25' height='100%25' fill='%23efe5d8'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%2366554b' font-family='sans-serif' font-size='16'%3EFoto folgt%3C/text%3E%3C/svg%3E"
@@ -44,14 +62,22 @@ const COPY = {
 
 const FALLBACK_ITEMS = [
   {
-    id: "demo-1", category: "sweets", name_en: "Kaju Katli", name_de: "Kaju Katli",
+    id: "demo-1", category: "sweets", unit_type: "per_250g",
+    name_en: "Kaju Katli", name_de: "Kaju Katli",
     description_en: "Cashew fudge.", description_de: "Cashew-Konfekt.",
-    price_per_250g: 9.99, tags: ["Vegetarian", "Gluten-Free", "Contains Nuts"], image_url: ""
+    price_per_250g: 9.5, tags: ["Vegetarian", "Gluten-Free", "Contains Nuts"], image_url: ""
   },
   {
-    id: "demo-2", category: "savouries", name_en: "Punjabi Samosa", name_de: "Punjabi Samosa",
+    id: "demo-2", category: "savouries", unit_type: "per_piece",
+    name_en: "Punjabi Samosa", name_de: "Punjabi Samosa",
     description_en: "Spiced potato & pea pastry.", description_de: "Gefüllte Teigtasche.",
-    price_per_piece: 2.99, tags: ["Vegetarian"], image_url: ""
+    price_per_250g: 2.99, tags: ["Vegetarian"], image_url: ""
+  },
+  {
+    id: "demo-3", category: "dishes", unit_type: "per_portion",
+    name_en: "Paneer Butter Masala", name_de: "Paneer Butter Masala",
+    description_en: "Curry main dish.", description_de: "Curry-Hauptgericht.",
+    price_per_250g: 8.5, tags: ["Vegetarian", "Gluten-Free", "Contains Nuts"], image_url: ""
   }
 ];
 
@@ -60,9 +86,25 @@ let activeCategory = "all";
 let activeTag = "all";
 let items = [];
 
-const supabase = (SUPABASE_URL.includes("YOUR-PROJECT-REF"))
+const supabase = SUPABASE_URL.includes("YOUR-PROJECT-REF")
   ? null
   : createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+function formatPriceDe(value) {
+  const num = Number(String(value ?? 0).replace(",", "."));
+  if (!Number.isFinite(num)) return "0,00";
+  return new Intl.NumberFormat("de-DE", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  }).format(num);
+}
+
+function resolveUnitType(item) {
+  if (item.unit_type === "per_piece" || item.unit_type === "per_portion" || item.unit_type === "per_250g") {
+    return item.unit_type;
+  }
+  return item.category === "dishes" ? "per_portion" : "per_250g";
+}
 
 async function loadMenu() {
   if (!supabase) {
@@ -127,19 +169,23 @@ function renderMenu() {
   grid.innerHTML = filtered.map(it => {
     const name = lang === "de" ? it.name_de : it.name_en;
     const desc = lang === "de" ? it.description_de : it.description_en;
+    const unitType = resolveUnitType(it);
+    const unitLabel = c.unitLabels[unitType];
+    const priceFormatted = formatPriceDe(it.price_per_250g);
     const img = it.image_url || c.placeholderImg;
     const tagsHtml = (it.tags || []).map(t => `<span class="tag">${t}</span>`).join("");
+
     return `
       <article class="card">
         <img src="${img}" alt="${name}" />
         <div class="card-body">
           <div class="card-top">
             <strong>${name}</strong>
-            <span class="price">€${Number(it.price_per_250g).toFixed(2)} ${c.per250}</span>
+            <span class="price">${priceFormatted} € ${unitLabel}</span>
           </div>
           <p style="margin:0;color:var(--muted);font-size:0.9rem;">${desc || ""}</p>
           <div class="tags">${tagsHtml}</div>
-          <button class="chip" style="margin-top:auto;" data-add="${name}">${c.addBtn}</button>
+          <button class="chip" style="margin-top:auto;" data-add="${name}" data-unit="${unitType}">${c.addBtn}</button>
         </div>
       </article>
     `;
@@ -148,8 +194,10 @@ function renderMenu() {
   grid.querySelectorAll("[data-add]").forEach(btn => {
     btn.addEventListener("click", () => {
       const notes = document.getElementById("inq-notes");
+      const unitType = btn.dataset.unit;
       const minG = Math.max(250, Number(document.getElementById("inq-min-g").value) || 250);
-      const line = `${btn.dataset.add} (${minG}g)`;
+      const qtyText = COPY[lang].defaultQtyText[unitType](minG);
+      const line = `${btn.dataset.add} (${qtyText})`;
       notes.value = notes.value ? `${notes.value}, ${line}` : line;
       updateInquiryLinks();
     });
@@ -174,15 +222,15 @@ function updateInquiryLinks() {
   warnEl.textContent = warnings.join(" ");
 
   const message = [
-    "The Desi Ghee Food Mart — Munich Inquiry",
+    "Indian Sweet Wala — Munich Inquiry",
     name ? `Name: ${name}` : null,
     `Type: ${type}`,
     dateStr ? `Date: ${dateStr}` : null,
-    `Min/item: ${Math.max(250, minG)}g`,
+    `Min weight item: ${Math.max(250, minG)}g`,
     notes ? `Items: ${notes}` : null
   ].filter(Boolean).join("\n");
 
-  const waClean = INSTA_ID.replace(/\D/g, "");
+  const waClean = WHATSAPP_NUMBER.replace(/\D/g, "");
   document.getElementById("wa-link").href = waClean
     ? `https://wa.me/${waClean}?text=${encodeURIComponent(message)}`
     : "#inquiry";
