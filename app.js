@@ -1,10 +1,9 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-// EDIT THESE BEFORE DEPLOYING
-const SUPABASE_URL = "https://YOUR-PROJECT-REF.supabase.co";
-const SUPABASE_ANON_KEY = "YOUR-PUBLIC-ANON-KEY";
-const WHATSAPP_NUMBER = "xxxx"; // Replace with country code + number, e.g. 491701234567
-const CONTACT_EMAIL = "sweetwala@gmail.com";
+const SUPABASE_URL = "https://uaqamsgaqoqmomxivqcc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_AgvGOHcFmzp4FTerfm-dRw_nV8hyAgH";
+const INSTA_ID = "thedesigheemithaimart"; 
+const CONTACT_EMAIL = "thedesigheemithaimart@gmail.com";
 
 const TAG_OPTIONS = ["Vegetarian", "Jain", "Gluten-Free", "Contains Nuts"];
 const CATEGORIES = ["all", "sweets", "savouries", "dishes"];
