@@ -171,7 +171,8 @@ function renderMenu() {
     const unitType = resolveUnitType(it);
     const unitLabel = c.unitLabels[unitType];
     const priceFormatted = formatPriceDe(it.price_per_250g);
-    const img = it.image_url || c.placeholderImg;
+    //const img = it.image_url || c.placeholderImg;
+    const img = (it.image_url && String(it.image_url).trim()) || c.placeholderImg;
     const tagsHtml = (it.tags || []).map(t => `<span class="tag">${t}</span>`).join("");
 
     return `
