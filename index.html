@@ -4,13 +4,36 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>The Desi Ghee Food Mart — Munich Catering</title>
+
+  <!-- Fonts: swap to match your logo's display/serif/sans family if desired -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Favicons (replace assets/logo.png once you upload your logo file) -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/logo.png" />
+  <link rel="apple-touch-icon" href="assets/logo.png" />
+  <meta name="theme-color" content="#7c2d12" />
+
   <link rel="stylesheet" href="styles.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍬</text></svg>" />
 </head>
-<body>
-  <header>
+<body id="top">
+  <header class="site-header">
     <div class="container nav-row">
-      <div class="brand">The Desi Ghee Food Mart</div>
+      <a class="brand" href="#top" aria-label="The Desi Ghee Food Mart">
+        <img
+          src="assets/logo.png"
+          alt="The Desi Ghee Food Mart logo"
+          class="brand-logo"
+          width="44"
+          height="44"
+        />
+        <span class="brand-name">The Desi Ghee Food Mart</span>
+      </a>
+
       <div class="lang-toggle" role="group" aria-label="Language">
         <button id="btn-en" class="active" type="button">EN</button>
         <button id="btn-de" type="button">DE</button>
@@ -42,7 +65,7 @@
       <div class="form-grid">
         <label>
           <span id="lbl-name">Contact</span>
-          <input id="inq-name" type="text" placeholder="Anna Müstermann" />
+          <input id="inq-name" type="text" placeholder="Anna Mustermann" />
         </label>
         <label>
           <span id="lbl-type">Order Type</span>
@@ -62,7 +85,7 @@
           <input id="inq-min-g" type="number" min="250" step="50" value="250" />
         </label>
       </div>
-      <label style="margin-top:0.9rem;">
+      <label class="notes-field">
         <span id="lbl-items">Selected Items &amp; Notes (each item min. 250g)</span>
         <textarea id="inq-notes" rows="4" placeholder="Example: Kaju Katli 500g, Punjabi Samosa 10 pieces"></textarea>
       </label>
@@ -70,17 +93,30 @@
       <div id="wedding-warning" class="notice" hidden></div>
 
       <div class="actions">
-        <a id="wa-link" class="btn btn-wa" target="_blank" rel="noopener">Send via Instagram</a>
-        <a id="mail-link" class="btn btn-mail">Send via Email</a>
+        <a id="wa-link" class="btn btn-wa" href="https://www.instagram.com/thedesigheemithaimart/" target="_blank" rel="noopener">Send via Instagram</a>
+        <a id="mail-link" class="btn btn-mail" href="mailto:thedesigheemithaimart@gmail.com">Send via Email</a>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      <strong>The Desi Ghee Food Mart</strong> · Munich, Germany · Email: thedesigheemithaimart@gmail.com · InstaId:thedesigheemithaimart
-      <br />
-      <span id="legal-note">Impressum &amp; Datenschutz details to be completed before public launch in Germany.</span>
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div class="footer-brand">
+        <img
+          src="assets/logo.png"
+          alt="The Desi Ghee Food Mart"
+          class="footer-logo"
+          width="32"
+          height="32"
+        />
+        <div>
+          <strong>The Desi Ghee Food Mart</strong> · Munich, Germany ·
+          Email: <a href="mailto:thedesigheemithaimart@gmail.com">thedesigheemithaimart@gmail.com</a> ·
+          Instagram: <a href="https://www.instagram.com/thedesigheemithaimart/" target="_blank" rel="noopener">@thedesigheemithaimart</a>
+          <br />
+          <span id="legal-note">Impressum &amp; Datenschutz details to be completed before public launch in Germany.</span>
+        </div>
+      </div>
     </div>
   </footer>
 
