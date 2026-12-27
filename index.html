@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Desi Ghee Food Mart — Munich Catering</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="container nav-row">
+      <div class="brand">The Desi Ghee Food Mart</div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button id="btn-en" class="active" type="button">EN</button>
+        <button id="btn-de" type="button">DE</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 id="hero-title">Indian Sweets, Savouries &amp; Catering in Munich</h1>
+      <p id="hero-sub">Freshly prepared sweets, snacks, and event dishes. Inquiry-based ordering—no cart or checkout.</p>
+      <div class="rules-bar">
+        <span class="pill" id="rule-min">Min. 250g per item</span>
+        <span class="pill" id="rule-wedding">Weddings: 72h+ advance notice</span>
+        <span class="pill" id="rule-area">Munich &amp; surroundings</span>
+      </div>
+    </section>
+
+    <section aria-label="Filters">
+      <div id="category-filters" class="filters"></div>
+      <div id="tag-filters" class="filters"></div>
+    </section>
+
+    <section id="menu-grid" class="grid" aria-live="polite"></section>
+
+    <section id="inquiry" class="inquiry-box">
+      <h2 id="inq-title">Send Catering Inquiry</h2>
+      <div class="form-grid">
+        <label>
+          <span id="lbl-name">Contact</span>
+          <input id="inq-name" type="text" placeholder="Anna Müstermann" />
+        </label>
+        <label>
+          <span id="lbl-type">Order Type</span>
+          <select id="inq-type">
+            <option value="catering">Event / General Catering</option>
+            <option value="wedding">Wedding Catering (72h+ required)</option>
+            <option value="box">Assorted Box / Pickup</option>
+          </select>
+        </label>
+        <label>
+          <span id="lbl-date">Event / Pickup Date</span>
+          <input id="inq-date" type="date" />
+        </label>
+        <label>
+          <span id="lbl-qty">Min. Quantity per Item (g)</span>
+          <input id="inq-min-g" type="number" min="250" step="50" value="250" />
+        </label>
+      </div>
+      <label style="margin-top:0.9rem;">
+        <span id="lbl-items">Selected Items &amp; Notes (each item min. 250g)</span>
+        <textarea id="inq-notes" rows="4" placeholder="Example: Kaju Katli 500g, Punjabi Samosa 10 pieces"></textarea>
+      </label>
+
+      <div id="wedding-warning" class="notice" hidden></div>
+
+      <div class="actions">
+        <a id="wa-link" class="btn btn-wa" target="_blank" rel="noopener">Send via Instagram</a>
+        <a id="mail-link" class="btn btn-mail">Send via Email</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <strong>The Desi Ghee Food Mart</strong> · Munich, Germany · Email: thedesigheemithaimart@gmail.com · InstaId:thedesigheemithaimart
+      <br />
+      <span id="legal-note">Impressum &amp; Datenschutz details to be completed before public launch in Germany.</span>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
