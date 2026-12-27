@@ -42,6 +42,22 @@ header {
   justify-content: space-between;
 }
 
+.brand-logo {
+  height: 64px;          /* try 64px–76px for header clarity */
+  width: auto;           /* preserves natural aspect ratio */
+  max-width: 140px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.footer-logo {
+  height: 44px;
+  width: auto;
+  max-width: 110px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
 .brand {
   font-weight: 700;
   font-size: 1.25rem;
