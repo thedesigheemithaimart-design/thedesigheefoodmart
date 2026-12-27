@@ -46,12 +46,12 @@ const FALLBACK_ITEMS = [
   {
     id: "demo-1", category: "sweets", name_en: "Kaju Katli", name_de: "Kaju Katli",
     description_en: "Cashew fudge.", description_de: "Cashew-Konfekt.",
-    price_per_250g: 9.5, tags: ["Vegetarian", "Gluten-Free", "Contains Nuts"], image_url: ""
+    price_per_250g: 9,99, tags: ["Vegetarian", "Gluten-Free", "Contains Nuts"], image_url: ""
   },
   {
     id: "demo-2", category: "savouries", name_en: "Punjabi Samosa", name_de: "Punjabi Samosa",
     description_en: "Spiced potato & pea pastry.", description_de: "Gefüllte Teigtasche.",
-    price_per_250g: 5.2, tags: ["Vegetarian"], image_url: ""
+    price_per_piece: 2,99, tags: ["Vegetarian"], image_url: ""
   }
 ];
 
